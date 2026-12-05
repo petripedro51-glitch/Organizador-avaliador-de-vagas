@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de vagas avaliadas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="box" id="titulo">
+        <article>
+            <h1>Organizador de vagas avaliadas</h1> <br>
+            <p>Bem-vindo ao Organizador de Vagas Avaliadas! Aqui você pode gerenciar e organizar suas vagas de emprego avaliadas de forma eficiente.</p>
+        </article>
+        <article id="menu-links" class="box">
+            <h2><a href="#tabelas-de-vagas">Tabelas de Vagas</a></h2>
+            <h2><a href="#estatisticas">Estatísticas</a></h2>
+            <h2><a href="#entrada-json">Entrada de Dados JSON</a></h2>
+        </article>
+    </header>
+    <main class="box" id="menu">
+        <section id="tabelas-de-vagas" class="box">
+            <h2>Tabelas de Vagas</h2>
+            <p>Visualize e gerencie suas vagas avaliadas em tabelas organizadas.</p>
+            <article id="tabela" class="box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vaga</th>
+                            <th>Empresa</th>
+                            <th>Avaliação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-corpo">
+                        <!-- As linhas da tabela serão preenchidas dinamicamente -->
+                    </tbody>
+                </table>
+            </article>
+        </section>
+        <section id="estatisticas" class="box">
+            <h2>Estatísticas</h2>
+            <p>Confira as estatísticas das suas vagas avaliadas.</p>
+            <p><span id="total-vagas">0</span> vagas avaliadas</p>
+            <p><span id="moda-vagas">...</span> vagas avaliadas</p>
+            <article id="estatisticas-conteudo" class="box">
+                <canvas id="grafico-tipos-vagas" width="400" height="200"></canvas>
+                <canvas id="grafico-avaliacoes" width="400" height="200"></canvas>
+                <canvas id="grafico-moda" width="400" height="200"></canvas>
+            </article>
+        </section>
+        <section id="entrada-json" class="box">
+            <h2>Entrada de Dados JSON</h2>
+            <p>Insira os dados das vagas avaliadas em formato JSON para atualizar a tabela e as estatísticas.</p>
+            <textarea id="entrada-json-textarea" rows="10" cols="50" placeholder='Cole aqui os dados JSON'></textarea>
+            <br>
+            <button id="atualizar-dados" onclick="atualizarDados()">Atualizar Dados</button>
+        </section>
+    </main>
+    <footer class="box" id="rodape">
+        <p>&copy; 2024 Organizador de Vagas Avaliadas. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
