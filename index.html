@@ -3,63 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Organizador de vagas avaliadas</title>
+    <title>Organizador de Vagas Avaliadas</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js" defer></script>
+    <script src="backend.js" defer></script>
 </head>
 <body>
     <header class="box" id="titulo">
-        <article>
-            <h1>Organizador de vagas avaliadas</h1> <br>
-            <p>Bem-vindo ao Organizador de Vagas Avaliadas! Aqui você pode gerenciar e organizar suas vagas de emprego avaliadas de forma eficiente.</p>
-        </article>
-        <article id="menu-links" class="box">
-            <h2><a href="#tabelas-de-vagas">Tabelas de Vagas</a></h2>
-            <h2><a href="#estatisticas">Estatísticas</a></h2>
-            <h2><a href="#entrada-json">Entrada de Dados JSON</a></h2>
-        </article>
+        <div>
+            <h1>Organizador de Vagas Avaliadas</h1>
+            <p>Gerencie vagas avaliadas, acompanhe sua aderência e descubra os requisitos mais cobrados.</p>
+        </div>
+        <nav id="menu-links" aria-label="Navegação principal">
+            <a href="#tabelas-de-vagas">Tabelas de Vagas</a>
+            <a href="#estatisticas">Estatísticas</a>
+            <a href="#entrada-json">Entrada JSON</a>
+        </nav>
     </header>
-    <main class="box" id="menu">
+
+    <main id="menu">
         <section id="tabelas-de-vagas" class="box">
             <h2>Tabelas de Vagas</h2>
-            <p>Visualize e gerencie suas vagas avaliadas em tabelas organizadas.</p>
-            <article id="tabela" class="box">
+            <p>Visualize e filtre suas vagas registradas.</p>
+
+            <div class="filtros">
+                <input type="text" id="filtro-texto" placeholder="Filtrar por vaga ou empresa...">
+                <select id="filtro-veredito">
+                    <option value="">Todos os vereditos</option>
+                    <option value="VALE MUITO IR">Vale muito ir</option>
+                    <option value="POSSO IR COM AJUSTES">Posso ir com ajustes</option>
+                    <option value="NÃO DEVO IR">Não devo ir</option>
+                </select>
+            </div>
+
+            <div id="tabela">
                 <table>
                     <thead>
                         <tr>
                             <th>Vaga</th>
                             <th>Empresa</th>
-                            <th>Avaliação</th>
+                            <th>Aderência</th>
+                            <th>Veredito</th>
                         </tr>
                     </thead>
-                    <tbody id="tabela-corpo">
-                        <!-- As linhas da tabela serão preenchidas dinamicamente -->
-                    </tbody>
+                    <tbody id="tabela-corpo"></tbody>
                 </table>
-            </article>
+            </div>
         </section>
+
         <section id="estatisticas" class="box">
             <h2>Estatísticas</h2>
-            <p>Confira as estatísticas das suas vagas avaliadas.</p>
-            <p><span id="total-vagas">0</span> vagas avaliadas</p>
-            <p><span id="moda-vagas">...</span> vagas avaliadas</p>
-            <article id="estatisticas-conteudo" class="box">
+            <p><strong id="total-vagas">0</strong> vagas avaliadas</p>
+            <p id="status-ranking">Faltam 10 vagas para liberar o ranking automático de requisitos.</p>
+            <p>Requisito em destaque (moda): <strong id="moda-vagas">...</strong></p>
+
+            <div id="estatisticas-conteudo">
                 <canvas id="grafico-tipos-vagas" width="400" height="200"></canvas>
                 <canvas id="grafico-avaliacoes" width="400" height="200"></canvas>
                 <canvas id="grafico-moda" width="400" height="200"></canvas>
-            </article>
+            </div>
         </section>
+
         <section id="entrada-json" class="box">
             <h2>Entrada de Dados JSON</h2>
-            <p>Insira os dados das vagas avaliadas em formato JSON para atualizar a tabela e as estatísticas.</p>
-            <textarea id="entrada-json-textarea" rows="10" cols="50" placeholder='Cole aqui os dados JSON'></textarea>
-            <br>
-            <button id="atualizar-dados" onclick="atualizarDados()">Atualizar Dados</button>
+            <p>Cole aqui o bloco JSON gerado pelo chat para registrar a vaga e somar os requisitos.</p>
+            <textarea id="entrada-json-textarea" rows="10" placeholder='{"empresa":"Empresa X","cargo":"Front-end Júnior","aderencia_percentual":85,"veredito":"VALE MUITO IR","requisitos_vaga":["React","TypeScript"]}'></textarea>
+            <div class="acoes-json">
+                <button type="button" id="atualizar-dados" onclick="atualizarDados()">Atualizar Dados</button>
+                <button type="button" id="limpar-dados" onclick="limparBanco()">Limpar Base</button>
+            </div>
+            <p id="mensagem-status" aria-live="polite"></p>
         </section>
     </main>
+
     <footer class="box" id="rodape">
-        <p>&copy; 2024 Organizador de Vagas Avaliadas. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Organizador de Vagas Avaliadas — Pedro Henrique Petri Nascimento</p>
     </footer>
 </body>
 </html>
