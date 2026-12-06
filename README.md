@@ -20,4 +20,4 @@ Aplicação web *local-first* para organizar vagas avaliadas, acompanhar aderên
 
 1. Clone ou baixe o repositório para a sua máquina:
    ```bash
-   git clone [https://github.com/PedroHPetriN/Organizador-avaliador-de-vagas.git](https://github.com/PedroHPetriN/Organizador-avaliador-de-vagas.git)
+   git clone [https://github.com/petripedro51-glitch/Organizador-avaliador-de-vagas.git](https://github.com/petripedro51-glitch/Organizador-avaliador-de-vagas.git)
