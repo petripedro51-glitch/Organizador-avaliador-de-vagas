@@ -3,9 +3,12 @@
     padding: 0;
     box-sizing: border-box;
 }
+h2, h3, p {
+    color: #ffffff;
+}
 body {
     font-family: Arial, sans-serif;
-    background-color: #000000;
+    background-color: #202020;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -13,13 +16,14 @@ body {
 }
 .box {
     border-radius: 10px;
-    border: 1px solid #7c7c7c;
-    padding: 20px;
-    margin: 30px;
+    border: 5px solid #5e5e5e;
+    padding: 10px;
+    margin: 15px;
 }
 header {
     flex-direction: row;
-    background-color: #ffffff;
+    display: flex;
+    background-color: #e7e7e7;
 }
 #menu-links {
     display: flex;
@@ -29,18 +33,37 @@ header {
 }
 main {
     flex-direction: row;
+    display: flex;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    background-color: #ffffff;
+    background-color: #e7e7e7;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
-#tabelas-de-vagas, #estatisticas, #entrada-json {
-    background-color: #00ff00 #0000ff #ff0000;
+#tabelas-de-vagas {
+    background-color: #00aa00;
     flex-direction: column;
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+#estatisticas {
+    background-color: #0000aa;
+    flex-direction: column;
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+#entrada-json {
+    background-color: #aa0000;
+    flex-direction: column;
+    display: flex;
+    width: 100%;
+    height: 100%;
 }
 footer {
-    background-color: #ffffff;
+    background-color: #e7e7e7;
     text-align: center;
     padding: 10px;
+    display: flex;
 }
