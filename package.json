@@ -1,0 +1,29 @@
+{
+  "name": "organizador-avaliador-de-vagas",
+  "version": "1.0.0",
+  "description": "Um site feito com html, css, js, ts e chart.js com auxilio do Gemini, com um promt de comando para um chat com um unico objetivo de avaliar a vaga com seu perfil, onde o site vai receber um comando json para receber os dados que o gemini mandar, o site em si vai ter um contador e organizador, com filtro. Por enquanto está na fase de estruturação",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petripedro51-glitch/Organizador-avaliador-de-vagas.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/petripedro51-glitch/Organizador-avaliador-de-vagas/issues"
+  },
+  "homepage": "https://github.com/petripedro51-glitch/Organizador-avaliador-de-vagas#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
